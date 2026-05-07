@@ -1,60 +1,46 @@
 [gd_scene format=3 uid="uid://cqvwuoqem7auk"]
 
 [ext_resource type="Script" uid="uid://dg5d0bstorhie" path="res://Scripts/main.gd" id="1_0wfyh"]
-[ext_resource type="PackedScene" uid="uid://h2gqm8py7tn7" path="res://scenes/traffic_light.tscn" id="1_o5qli"]
 
-[sub_resource type="LabelSettings" id="LabelSettings_sgp6g"]
-font_size = 35
+[sub_resource type="LabelSettings" id="LabelSettings_o5qli"]
+font_size = 48
 
-[node name="Main" type="Node2D" unique_id=1606028802]
+[sub_resource type="Environment" id="Environment_o5qli"]
+background_color = Color(0.5251627, 0.7301078, 0.9004591, 1)
+ambient_light_source = 1
+
+[node name="Top" type="Node2D" unique_id=1606028802]
+
+[node name="Main" type="Node2D" parent="." unique_id=769048867]
+position = Vector2(582, 306)
 script = ExtResource("1_0wfyh")
 
-[node name="Labelcon" type="Node2D" parent="." unique_id=1752988507]
+[node name="GreenLabel" type="Label" parent="Main" unique_id=383057315]
+offset_left = -572.0
+offset_top = -281.0
+offset_right = -431.0
+offset_bottom = -144.0
+text = "
+"
+label_settings = SubResource("LabelSettings_o5qli")
 
-[node name="Label" type="Label" parent="Labelcon" unique_id=2041964320]
-offset_left = 18.0
-offset_top = 14.0
-offset_right = 155.0
-offset_bottom = 51.0
-text = "Green"
-label_settings = SubResource("LabelSettings_sgp6g")
+[node name="AmberLabel" type="Label" parent="Main" unique_id=1313069778]
+offset_left = -576.0
+offset_top = -177.0
+offset_right = -420.0
+offset_bottom = -40.0
+text = "
+"
+label_settings = SubResource("LabelSettings_o5qli")
 
-[node name="Label2" type="Label" parent="Labelcon" unique_id=411575989]
-offset_left = 32.0
-offset_top = 133.0
-offset_right = 185.0
-offset_bottom = 188.0
-text = "Red"
-label_settings = SubResource("LabelSettings_sgp6g")
+[node name="RedLabel" type="Label" parent="Main" unique_id=1838738018]
+offset_left = -557.0
+offset_top = -71.0
+offset_right = -401.0
+offset_bottom = 66.0
+text = "
+"
+label_settings = SubResource("LabelSettings_o5qli")
 
-[node name="Label3" type="Label" parent="Labelcon" unique_id=1596429481]
-offset_left = 18.0
-offset_top = 73.0
-offset_right = 164.0
-offset_bottom = 122.0
-text = "Amber"
-label_settings = SubResource("LabelSettings_sgp6g")
-
-[node name="trafficLight" parent="Labelcon" unique_id=930675759 instance=ExtResource("1_o5qli")]
-position = Vector2(559, 100)
-
-[node name="trafficLight2" parent="Labelcon" unique_id=1353098362 instance=ExtResource("1_o5qli")]
-position = Vector2(724, 188)
-
-[node name="trafficLight3" parent="Labelcon" unique_id=1172003205 instance=ExtResource("1_o5qli")]
-position = Vector2(797, 345)
-
-[node name="trafficLight4" parent="Labelcon" unique_id=1939197581 instance=ExtResource("1_o5qli")]
-position = Vector2(677, 504)
-
-[node name="trafficLight5" parent="Labelcon" unique_id=2003620829 instance=ExtResource("1_o5qli")]
-position = Vector2(555, 564)
-
-[node name="trafficLight6" parent="Labelcon" unique_id=1661273032 instance=ExtResource("1_o5qli")]
-position = Vector2(432, 506)
-
-[node name="trafficLight7" parent="Labelcon" unique_id=490880039 instance=ExtResource("1_o5qli")]
-position = Vector2(350, 355)
-
-[node name="trafficLight8" parent="Labelcon" unique_id=251153790 instance=ExtResource("1_o5qli")]
-position = Vector2(353, 194)
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Main" unique_id=1133091078]
+environment = SubResource("Environment_o5qli")

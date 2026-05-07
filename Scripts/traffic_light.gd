@@ -1,5 +1,6 @@
 extends Node2D
 
+signal state_changed
 enum lightState{
 	GREEN,
 	AMBER,
@@ -42,7 +43,9 @@ func nextState():
 			currentState = lightState.RED
 		lightState.RED:
 			currentState = lightState.GREEN
+	state_changed.emit
 	queue_redraw()
+	
 
 func _draw():
 	var color : Color

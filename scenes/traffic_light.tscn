@@ -7,4 +7,8 @@ script = ExtResource("1_uttgq")
 
 [node name="Timer" type="Timer" parent="." unique_id=1639974338]
 
+[node name="DirectionalLight2D" type="DirectionalLight2D" parent="." unique_id=620346865]
+color = Color(0.88106877, 0.17494932, 0.5844489, 1)
+energy = 3.95
+
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

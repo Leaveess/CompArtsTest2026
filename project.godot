@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="CompartsTest2026"
-run/main_scene="uid://h2gqm8py7tn7"
+run/main_scene="uid://cqvwuoqem7auk"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 
