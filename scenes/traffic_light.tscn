@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://h2gqm8py7tn7"]
+
+[ext_resource type="Script" uid="uid://veaenpj5nadu" path="res://Scripts/traffic_light.gd" id="1_uttgq"]
+
+[node name="trafficLight" type="Node2D" unique_id=930675759]
+script = ExtResource("1_uttgq")
+
+[node name="Timer" type="Timer" parent="." unique_id=1639974338]
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
