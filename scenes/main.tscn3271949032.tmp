@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://cqvwuoqem7auk"]
+
+[ext_resource type="Script" uid="uid://dg5d0bstorhie" path="res://Scripts/main.gd" id="1_0wfyh"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_o5qli"]
+font_size = 48
+
+[sub_resource type="Environment" id="Environment_o5qli"]
+background_color = Color(0.5251627, 0.7301078, 0.9004591, 1)
+ambient_light_source = 1
+
+[node name="Top" type="Node2D" unique_id=1606028802]
+
+[node name="Main" type="Node2D" parent="." unique_id=769048867]
+position = Vector2(582, 306)
+script = ExtResource("1_0wfyh")
+
+[node name="GreenLabel" type="Label" parent="Main" unique_id=383057315]
+offset_left = -572.0
+offset_top = -281.0
+offset_right = -431.0
+offset_bottom = -144.0
+text = "
+"
+label_settings = SubResource("LabelSettings_o5qli")
+
+[node name="AmberLabel" type="Label" parent="Main" unique_id=1313069778]
+offset_left = -576.0
+offset_top = -177.0
+offset_right = -420.0
+offset_bottom = -40.0
+text = "
+"
+label_settings = SubResource("LabelSettings_o5qli")
+
+[node name="RedLabel" type="Label" parent="Main" unique_id=1838738018]
+offset_left = -557.0
+offset_top = -71.0
+offset_right = -401.0
+offset_bottom = 66.0
+text = "
+"
+label_settings = SubResource("LabelSettings_o5qli")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Main" unique_id=1133091078]
+environment = SubResource("Environment_o5qli")

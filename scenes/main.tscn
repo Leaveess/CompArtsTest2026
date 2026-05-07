@@ -1,13 +1,10 @@
 [gd_scene format=3 uid="uid://cqvwuoqem7auk"]
 
 [ext_resource type="Script" uid="uid://dg5d0bstorhie" path="res://Scripts/main.gd" id="1_0wfyh"]
+[ext_resource type="AudioStream" uid="uid://dbeej2b7266a" path="res://Scripts/Opp Stoppa.mp3" id="2_0wfyh"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_o5qli"]
 font_size = 48
-
-[sub_resource type="Environment" id="Environment_o5qli"]
-background_color = Color(0.5251627, 0.7301078, 0.9004591, 1)
-ambient_light_source = 1
 
 [node name="Top" type="Node2D" unique_id=1606028802]
 
@@ -23,6 +20,7 @@ offset_bottom = -144.0
 text = "
 "
 label_settings = SubResource("LabelSettings_o5qli")
+metadata/_edit_use_anchors_ = true
 
 [node name="AmberLabel" type="Label" parent="Main" unique_id=1313069778]
 offset_left = -576.0
@@ -32,6 +30,7 @@ offset_bottom = -40.0
 text = "
 "
 label_settings = SubResource("LabelSettings_o5qli")
+metadata/_edit_use_anchors_ = true
 
 [node name="RedLabel" type="Label" parent="Main" unique_id=1838738018]
 offset_left = -557.0
@@ -41,6 +40,10 @@ offset_bottom = 66.0
 text = "
 "
 label_settings = SubResource("LabelSettings_o5qli")
+metadata/_edit_use_anchors_ = true
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="Main" unique_id=1133091078]
-environment = SubResource("Environment_o5qli")
+[node name="OppStoppa" type="AudioStreamPlayer" parent="." unique_id=1830324615]
+stream = ExtResource("2_0wfyh")
+volume_db = -17.702
+autoplay = true
+parameters/looping = true

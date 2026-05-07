@@ -1,57 +1,67 @@
 extends Node2D
 
-var lightCount = 10
-var radius = 200
+const LIGHT_COUNT := 10
+const RADIUS := 250.0
 
 var trafficScene = preload("res://scenes/traffic_light.tscn")
 
-@onready var Glabel =$GreenLabel
-@onready var ALabel =$AmberLabel
-@onready var RLabel = $RedLabel
-
 var lights = []
 
+@onready var greenLabel = $GreenLabel
+@onready var amberLabel = $AmberLabel
+@onready var redLabel = $RedLabel
+
+
 func _ready():
-	createLight()
-	
+
+	randomize()
+
+	createLights()
+
+	await get_tree().process_frame
+
 	updateLabel()
-	
-# Called when the node enters the scene tree for the first time.
-func createLight():
-	for i in range(lightCount):
-		
+
+
+func createLights():
+
+	for i in range(LIGHT_COUNT):
+
 		var light = trafficScene.instantiate()
-		var angle = (TAU / lightCount) * i
-		
+
+		var angle = (TAU / LIGHT_COUNT) * i
+
 		light.position = Vector2(
 			cos(angle),
 			sin(angle)
-			) * radius
-		
+		) * RADIUS
+
 		light.state_changed.connect(updateLabel)
+
 		add_child(light)
-		
+
 		lights.append(light)
-		
 
 
 func updateLabel():
-	var greenCount = 0
-	var AmberCount = 0
-	var RedCount = 0
-	
+
+	var greenCount := 0
+	var amberCount := 0
+	var redCount := 0
+
 	for light in lights:
+
 		match light.currentState:
-			light.lightState.GREEN:
+
+			0:
 				greenCount += 1
-			light.lightState.AMBER:
-				greenCount += 1
-			light.lightState.RED:
-				greenCount += 1
-		
-		Glabel.text = "Green: %d" % greenCount
-		ALabel.text = "Amber: %d" % AmberCount
-		RLabel.text = "Red: %d" % RedCount
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	updateLabel()
+
+			1:
+				amberCount += 1
+
+			2:
+				redCount += 1
+
+	greenLabel.text = "Green: %d" % greenCount
+	amberLabel.text = "Amber: %d" % amberCount
+	redLabel.text = "Red: %d" % redCount

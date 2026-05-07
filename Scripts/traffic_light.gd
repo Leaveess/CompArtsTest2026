@@ -1,62 +1,77 @@
 extends Node2D
 
 signal state_changed
-enum lightState{
+
+enum LightState {
 	GREEN,
 	AMBER,
 	RED
 }
-var currentState = lightState.GREEN
-var radius = 20
+
+var currentState : LightState
+
+var radius := 20.0
+
 @onready var timer = $Timer
 
 
+func _ready():
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	randomize()
+	# Random starting state
 	currentState = randi() % 3
-	
-	queue_redraw()
-	
-	startRandomTime()
 
-func startRandomTime():
+	queue_redraw()
+
+	state_changed.emit()
+
+	start_random_timer()
+
+
+func start_random_timer():
+
 	timer.wait_time = randf_range(0.5, 3.0)
+
 	timer.start()
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+
+func _on_timer_timeout():
+
+	next_state()
+
+	start_random_timer()
 
 
-func _on_timer_timeout() -> void:
-	nextState()
-	startRandomTime()
+func next_state():
 
-func nextState():
-	
 	match currentState:
-		lightState.GREEN:
-			currentState = lightState.AMBER
-		lightState.AMBER:
-			currentState = lightState.RED
-		lightState.RED:
-			currentState = lightState.GREEN
-	state_changed.emit
+
+		LightState.GREEN:
+			currentState = LightState.AMBER
+
+		LightState.AMBER:
+			currentState = LightState.RED
+
+		LightState.RED:
+			currentState = LightState.GREEN
+
 	queue_redraw()
-	
+
+	state_changed.emit()
+
 
 func _draw():
+
 	var color : Color
-	
+
 	match currentState:
-		lightState.GREEN: 
+
+		LightState.GREEN:
 			color = Color.GREEN
-		lightState.AMBER: 
+
+		LightState.AMBER:
 			color = Color(1.0, 0.7, 0.0)
-		lightState.RED: 
+
+		LightState.RED:
 			color = Color.RED
-	
+
 	draw_circle(Vector2.ZERO, radius, color)
-		
